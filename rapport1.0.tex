@@ -1,0 +1,662 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{float}
+\geometry{margin=2.5cm}
+
+\begin{document}
+
+% ================= PAGE DE GARDE =================
+\begin{titlepage}
+\centering
+
+{\Large République Tunisienne}\\[0.5cm]
+{\Large Ministère de l'Enseignement Supérieur}\\[1cm]
+
+{\Large École Nationale des Sciences et Technologies Avancées}\\[2cm]
+
+{\Huge \textbf{Rapport de Projet de Fin d'Année}}\\[1cm]
+
+{\LARGE \textbf{ENSTAB House}}\\[2cm]
+
+{\large Réalisé par :}\\
+{\large Ton Nom}\\[1cm]
+
+{\large Encadré par :}\\
+{\large Nom Encadrant}\\[2cm]
+
+{\large Année Universitaire : 2024/2025}
+
+\vfill
+
+\end{titlepage}
+
+% ================= SOMMAIRE =================
+\tableofcontents
+\newpage
+
+% ================= INTRODUCTION =================
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+
+Avec l’évolution rapide des technologies de l’information et de la communication, les applications mobiles sont devenues un élément essentiel dans la vie quotidienne, notamment dans le domaine académique. Elles permettent de faciliter l’accès à l’information, d’améliorer la communication entre les différents acteurs et d’offrir des services innovants adaptés aux besoins des utilisateurs.
+
+Dans ce contexte, le présent projet de fin d’année s’inscrit dans une démarche de conception et de développement d’une application mobile moderne intitulée \textbf{ENSTAB House}. Cette application a pour objectif de proposer une plateforme centralisée destinée aux étudiants, leur permettant d’accéder à différents services tels que la consultation de publications, la gestion de documents académiques, ainsi que l’utilisation d’outils pratiques comme le calculateur de moyenne.
+
+Afin de répondre à ces besoins, nous avons opté pour l’utilisation du framework \textbf{Flutter}, ainsi que la plateforme \textbf{Firebase}, qui offrent des solutions performantes pour le développement mobile et la gestion backend.
+
+La réalisation de ce projet repose sur une méthodologie structurée comprenant l’analyse des besoins, la conception du système à l’aide de diagrammes UML, ainsi que l’implémentation des différentes fonctionnalités en respectant le modèle CRUD (Create, Read, Update, Delete).
+
+Ce rapport est organisé comme suit :
+\begin{itemize}
+    \item Le premier chapitre présente une vue globale sur le projet et son contexte.
+    \item Le deuxième chapitre est consacré à l’analyse des besoins.
+    \item Le troisième chapitre décrit la conception du système.
+    \item Le quatrième chapitre détaille l’implémentation.
+    \item Enfin, le dernier chapitre présente les résultats et perspectives.
+\end{itemize}
+
+% ================= CHAPITRE 1 =================
+\chapter{Présentation générale du projet}
+
+\section{Introduction}
+
+Les technologies mobiles occupent aujourd’hui une place essentielle dans la vie quotidienne, notamment dans le domaine académique. Les étudiants ont besoin d’accéder rapidement aux informations, aux documents et aux services proposés par leurs établissements. Cependant, la gestion de ces ressources reste souvent dispersée entre plusieurs supports, ce qui complique leur exploitation.
+
+Dans ce contexte, les technologies modernes telles que les applications mobiles, le cloud computing et les plateformes backend permettent de concevoir des solutions innovantes facilitant l’accès et la gestion des données académiques.
+
+Ce premier chapitre présente le contexte général du projet, la problématique identifiée, l’étude des solutions existantes ainsi que la solution proposée. Il se termine par la méthodologie de travail et la planification du projet.
+
+% ================= CONTEXTE =================
+\section{Contexte général du projet}
+
+Dans les établissements universitaires, les étudiants utilisent plusieurs moyens pour accéder aux informations académiques, tels que les sites web, les emails universitaires et les réseaux sociaux.
+
+Ces solutions présentent plusieurs limites :
+\begin{itemize}
+    \item dispersion des informations ;
+    \item difficulté d’accès rapide aux documents ;
+    \item absence de centralisation ;
+    \item manque d’interactivité et de personnalisation ;
+\end{itemize}
+
+Dans ce contexte, une application mobile centralisée peut améliorer considérablement l’expérience utilisateur en regroupant les services académiques au sein d’une seule plateforme.
+
+% ================= PROBLEMATIQUE =================
+\section{Problématique}
+
+Malgré l’existence de plusieurs outils numériques, les étudiants rencontrent des difficultés pour accéder efficacement aux informations académiques. Les données sont souvent dispersées, mal organisées et difficiles à exploiter.
+
+De plus, l’absence d’une application mobile dédiée dans certains établissements limite l’accès rapide et intuitif aux services disponibles.
+
+Dans ce contexte, la problématique principale de ce projet est la suivante :
+
+\textit{Comment concevoir une application mobile centralisée, sécurisée et efficace permettant aux étudiants d’accéder facilement aux services académiques et de gérer les informations de manière optimale ?}
+
+% ================= OBJECTIFS =================
+\section{Objectifs}
+
+Ce projet vise à concevoir et développer une application mobile permettant de :
+
+\begin{itemize}
+    \item offrir une plateforme centralisée pour les services académiques ;
+    \item permettre l’authentification sécurisée des utilisateurs ;
+    \item gérer les documents académiques ;
+    \item consulter les publications ;
+    \item fournir des outils pratiques comme le calculateur de moyenne ;
+    \item assurer une interface simple et intuitive ;
+\end{itemize}
+
+% ================= EXISTANT =================
+\section{Étude de l’existant}
+
+\subsection{Sites web universitaires}
+
+Les sites web permettent de diffuser des informations, mais ils sont souvent peu adaptés à une utilisation mobile et manquent d’interactivité.
+
+\subsection{Emails universitaires}
+
+Les emails universitaires permettent la communication officielle, mais ils présentent des difficultés en termes d’organisation et de suivi des informations importantes.
+
+\subsection{Réseaux sociaux}
+
+Les réseaux sociaux facilitent la communication, mais les informations y sont souvent non structurées et difficiles à retrouver.
+
+\subsection{Applications mobiles académiques}
+
+Certaines universités proposent des applications mobiles, principalement dans les établissements privés, mais ces solutions restent limitées et non généralisées.
+
+\subsection{Analyse critique}
+
+Ces solutions présentent plusieurs limites :
+
+\begin{itemize}
+    \item manque de centralisation ;
+    \item difficulté d’accès aux informations ;
+    \item absence d’une solution complète intégrant tous les services ;
+\end{itemize}
+
+% ================= SOLUTION =================
+\section{Solution proposée}
+
+La solution proposée consiste à développer une application mobile nommée \textbf{ENSTAB House}, permettant de centraliser les services académiques.
+
+Cette solution permet :
+
+\begin{itemize}
+    \item une gestion centralisée des données ;
+    \item une authentification sécurisée avec vérification email ;
+    \item une interface moderne et intuitive ;
+    \item une gestion des documents et publications ;
+\end{itemize}
+
+% ================= METHODOLOGIE =================
+\section{Méthodologie de travail}
+
+La méthodologie adoptée repose sur une approche structurée :
+
+\begin{enumerate}
+    \item Analyse des besoins ;
+    \item Conception du système (UML) ;
+    \item Développement avec Flutter ;
+    \item Intégration Firebase ;
+    \item Tests et validation ;
+\end{enumerate}
+
+% ================= PLANNING =================
+\section{Planification du projet : diagramme de Gantt}
+
+Le projet a été réalisé selon un planning réparti sur plusieurs semaines :
+
+\begin{itemize}
+    \item Semaine 1-2 : analyse des besoins ;
+    \item Semaine 3-4 : conception UML ;
+    \item Semaine 5-8 : développement ;
+    \item Semaine 9 : tests ;
+    \item Semaine 10 : rédaction du rapport ;
+\end{itemize}
+
+\textbf{[Insérer ici le diagramme de Gantt]}
+
+% ================= CONCLUSION =================
+\section{Conclusion}
+
+Ce chapitre a permis de présenter le contexte général du projet ainsi que la problématique étudiée. L’analyse des solutions existantes a montré leurs limites, ce qui a justifié la proposition d’une nouvelle solution adaptée aux besoins des utilisateurs.
+
+La solution proposée vise à offrir une application mobile centralisée, moderne et sécurisée.
+
+Le chapitre suivant sera consacré à la conception détaillée de la solution, en présentant l’architecture du système et les techniques utilisées.
+\chapter{Conception de la solution et techniques à utiliser}
+
+\section{Introduction}
+
+Après avoir présenté le contexte général du projet et analysé les besoins, ce chapitre est consacré à la conception de la solution proposée. L’objectif est de décrire de manière structurée les choix d’architecture, de modélisation ainsi que les technologies utilisées pour la réalisation de l’application \textbf{ENSTAB House}.
+
+La solution proposée consiste à développer une application mobile permettant de centraliser plusieurs services académiques destinés aux étudiants, tels que la gestion des documents, la consultation des publications et l’authentification sécurisée.
+
+Dans ce chapitre, nous présentons successivement l’analyse des besoins, la modélisation UML, l’architecture générale du système, les modules fonctionnels, les choix technologiques ainsi que les contraintes techniques à prendre en compte.
+% ================= IDENT ACTEUR =================
+\section{Identification des acteurs}
+
+Dans le cadre de cette application, plusieurs acteurs interagissent avec le système. Chaque acteur possède un rôle spécifique ainsi que des droits d’accès définis selon ses responsabilités.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{3cm}|p{10cm}|}
+\hline
+\textbf{Acteur} & \textbf{Description / Rôle} \\
+\hline
+
+Visiteur & Utilisateur non authentifié pouvant accéder à l’application sans création de compte.  \\
+\hline
+
+Étudiant & Utilisateur authentifié appartenant à l’établissement. \\
+\hline
+
+Club & Acteur responsable de la publication de contenus liés aux activités associatives. \\
+\hline
+
+Professeur & Acteur académique pouvant publier des contenus pédagogiques ou informatifs, tels que des workshops ou des annonces, avec support de documents et médias. \\
+\hline
+
+Administration & Représente le personnel administratif de l’établissement.  \\
+\hline
+
+Administrateur & Acteur disposant de tous les droits sur l’application. \\
+\hline
+
+\end{tabular}
+\caption{Identification des acteurs du système}
+\end{table}
+
+\bigskip
+
+Le système repose sur un modèle de gestion des rôles (\textit{Role-Based Access Control}), permettant de contrôler l’accès aux différentes fonctionnalités en fonction du type d’utilisateur.
+
+
+% ================= ANALYSE =================
+\section{Analyse des besoins}
+
+
+\subsection{Besoins fonctionnels}
+
+Les besoins fonctionnels décrivent les services que le système doit offrir :
+
+
+Dans le cadre de cette application, plusieurs acteurs interagissent avec le système. Chaque acteur possède un rôle bien défini ainsi qu’un ensemble de permissions spécifiques. Cette gestion des rôles permet de contrôler l’accès aux différentes fonctionnalités de l’application.
+
+\subsubsection{Visiteur}
+
+Le visiteur est un utilisateur non authentifié qui accède à l’application sans créer de compte.
+
+\textbf{Fonctionnalités :}
+\begin{itemize}
+    \item Consulter les publications disponibles dans le fil d’actualité
+    \item Naviguer dans certaines sections publiques de l’application
+\end{itemize}
+
+\textbf{Restrictions :}
+\begin{itemize}
+    \item Impossible de publier du contenu
+    \item Impossible d’interagir avec les publications
+    \item Accès limité à certaines catégories
+\end{itemize}
+
+\subsubsection{Étudiant}
+
+L’étudiant est un utilisateur authentifié appartenant à l’établissement.
+
+\textbf{Fonctionnalités :}
+\begin{itemize}
+    \item Consulter les publications
+    \item Accéder aux documents académiques (PFE, PFA, collaborations)
+    \item Utiliser le calculateur de moyenne
+\end{itemize}
+
+\textbf{Restrictions :}
+\begin{itemize}
+    \item Ne peut pas publier de contenu (selon les droits définis)
+\end{itemize}
+
+\subsubsection{Club / Professeur / Administration}
+
+Ces acteurs représentent les entités responsables de la création et de la diffusion du contenu au sein de l’application.
+
+\textbf{Fonctionnalités :}
+\begin{itemize}
+    \item Publier des contenus dans le fil d’actualité :
+    \begin{itemize}
+        \item Publications normales
+        \item Événements
+        \item Workshops
+    \end{itemize}
+    \item Ajouter des images et des documents aux publications
+    \item Partager des informations liées à la vie universitaire
+\end{itemize}
+
+\subsubsection{Administrateur}
+
+L’administrateur dispose d’un accès complet à toutes les fonctionnalités de l’application.
+
+\textbf{Fonctionnalités :}
+\begin{itemize}
+    \item Gérer les utilisateurs :
+    \begin{itemize}
+        \item Modifier les rôles
+        \item Supprimer des comptes
+    \end{itemize}
+    \item Gérer les documents académiques :
+    \begin{itemize}
+        \item Ajouter
+        \item Modifier
+        \item Supprimer
+    \end{itemize}
+    \item Accéder au panneau d’administration
+    \item Superviser le fonctionnement global de l’application
+\end{itemize}
+
+\bigskip
+
+Le système repose sur un modèle de gestion des rôles (\textit{Role-Based Access Control}), garantissant que chaque acteur accède uniquement aux fonctionnalités correspondant à son niveau d’autorisation.
+
+\subsection{Besoins non fonctionnels}
+
+Les besoins non fonctionnels définissent les contraintes et les critères de qualité que le système doit respecter afin d’assurer son bon fonctionnement et une bonne expérience utilisateur.
+
+\begin{itemize}
+
+    \item \textbf{Performance} : L’application doit offrir un temps de réponse rapide lors de la navigation entre les différentes interfaces, du chargement des publications et de l’accès aux documents. Les opérations telles que l’affichage du fil d’actualité ou le téléchargement de fichiers doivent être optimisées afin de garantir une expérience fluide pour l’utilisateur.
+
+    \item \textbf{Sécurité} : Le système doit assurer la protection des données des utilisateurs, notamment les informations personnelles et les documents partagés. L’authentification est gérée via Firebase Authentication, et l’accès aux ressources est contrôlé selon les rôles des utilisateurs afin d’éviter tout accès non autorisé.
+
+    \item \textbf{Ergonomie} : L’interface utilisateur doit être simple, intuitive et facile à utiliser. L’objectif est de permettre à tous les utilisateurs, même non expérimentés, de naviguer facilement dans l’application et d’accéder rapidement aux différentes fonctionnalités.
+
+    \item \textbf{Évolutivité} : L’application doit être conçue de manière modulaire afin de faciliter l’ajout de nouvelles fonctionnalités, telles que des notifications, un système de messagerie ou des améliorations de l’interface, sans impacter le fonctionnement global du système.
+
+    \item \textbf{Disponibilité} : Le système doit être accessible à tout moment, avec une disponibilité continue des services. L’utilisation de Firebase permet d’assurer une haute disponibilité et une gestion efficace des données en temps réel.
+
+\end{itemize}
+
+% ================= UML =================
+\section{Modélisation UML}
+
+\subsection{Diagramme de cas d’utilisation}
+
+Ce diagramme représente les interactions entre l’utilisateur et le système.
+
+\textbf{[Insérer ici diagramme de cas d’utilisation]}
+
+\subsection{Diagramme de séquence}
+
+Ce diagramme décrit le déroulement des opérations, notamment l’authentification et la gestion des données.
+
+\textbf{[Insérer ici diagramme de séquence]}
+
+\subsection{Diagramme de classes}
+
+Ce diagramme représente les différentes classes du système comme User, Post et Document.
+
+\textbf{[Insérer ici diagramme de classes]}
+
+% ================= ARCHITECTURE =================
+\section{Architecture générale de la solution}
+
+La solution repose sur une architecture client-serveur :
+
+\begin{itemize}
+    \item Application mobile développée avec Flutter ;
+    \item Backend assuré par Firebase ;
+    \item Base de données Cloud Firestore ;
+\end{itemize}
+
+Cette architecture permet une séparation claire entre l’interface utilisateur et la gestion des données.
+
+\textbf{[Insérer ici schéma d’architecture]}
+
+% ================= MODULES =================
+\section{Description des modules fonctionnels}
+
+\subsection{Module 1 : Authentification}
+
+Ce module permet :
+\begin{itemize}
+    \item la création de compte ;
+    \item la connexion ;
+    \item la vérification de l’email ;
+\end{itemize}
+
+\subsection{Module 2 : Gestion des publications}
+
+Permet d’ajouter, afficher et supprimer les publications.
+
+\subsection{Module 3 : Gestion des documents}
+
+Permet de gérer les documents académiques.
+
+\subsection{Module 4 : Calculateur de moyenne}
+
+Permet aux étudiants de calculer leur moyenne.
+
+% ================= TECHNO =================
+\section{Choix technologiques}
+
+\begin{itemize}
+    \item \textbf{Flutter} : développement mobile rapide ;
+    \item \textbf{Firebase} : backend complet ;
+    \item \textbf{Firestore} : base de données temps réel ;
+    \item \textbf{Firebase Auth} : gestion sécurisée des utilisateurs ;
+\end{itemize}
+
+% ================= CONTRAINTES =================
+\section{Contraintes techniques}
+
+\begin{itemize}
+    \item dépendance à la connexion Internet ;
+    \item gestion des performances ;
+    \item sécurité des données ;
+\end{itemize}
+
+% ================= CONCLUSION =================
+\section{Conclusion}
+
+Ce chapitre a permis de présenter la conception globale de la solution ainsi que les choix techniques adoptés. L’analyse des besoins, la modélisation UML et l’architecture définie constituent une base solide pour la réalisation de l’application.
+
+Le chapitre suivant sera consacré à l’implémentation et à la réalisation de la solution.
+
+
+\chapter{Réalisation de la solution}
+
+\section{Introduction}
+
+Après avoir détaillé la conception adaptée à notre application, nous allons consacrer le 3éme
+chapitre de ce rapport pour la partie technique. Après avoir terminé la phase de spécification
+et conception, la solution étant déjà choisie et étudiée, il nous reste que de se décider dans quel
+environnement nous allons travailler, exposer les choix techniques utilisés et le langage
+adopté, et présenter l’architecture technique qui nous a aidé à réaliser ce projet.
+
+\section{Environnement de développement}
+\subsection{Environnement matériel}
+Dans le cadre de la réalisation de ce projet, nous avons utilisé les éléments matériels suivants :
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{6cm}|p{6cm}|}
+\hline
+\textbf{Élément} & \textbf{Caractéristiques} \\
+\hline
+
+PC &  \\
+\hline
+
+Processeur &  \\
+\hline
+
+Mémoire RAM &  \\
+\hline
+
+Disque dur &  \\
+\hline
+
+Système d’exploitation &  \\
+\hline
+
+\end{tabular}
+\caption{Configuration matérielle utilisée}
+\end{table} 
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{6cm}|p{6cm}|}
+\hline
+\textbf{Élément} & \textbf{Caractéristiques} \\
+\hline
+
+PC &  \\
+\hline
+
+Processeur &  \\
+\hline
+
+Mémoire RAM &  \\
+\hline
+
+Disque dur &  \\
+\hline
+
+Système d’exploitation &  \\
+\hline
+
+\end{tabular}
+\caption{Configuration matérielle utilisée}
+\end{table}
+
+De plus pour tester notre application, nous avons utilisé un Smartphone « Logicom» dont la configuration est : 
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{6cm}|p{6cm}|}
+\hline
+\textbf{Élément} & \textbf{Caractéristiques} \\
+\hline
+
+PC &  \\
+\hline
+
+Processeur &  \\
+\hline
+
+Mémoire RAM &  \\
+\hline
+
+Disque dur &  \\
+\hline
+
+Système d’exploitation &  \\
+\hline
+
+\end{tabular}
+\caption{Configuration matérielle utilisée}
+\end{table}
+\subsection{Environnement logiciel}
+
+
+Dans le cadre du développement des applications modernes, plusieurs outils et technologies sont utilisés afin de faciliter la conception, le développement, le déploiement et la gestion des systèmes informatiques. Les principaux outils utilisés sont présentés ci-dessous.
+
+\subsubsection{Android Studio}
+
+Android Studio est l’environnement de développement intégré (IDE) officiel pour la plateforme Android, développé par Google. Il est basé sur IntelliJ IDEA et offre un ensemble complet d’outils dédiés au développement d’applications mobiles.
+
+Il intègre un éditeur de code intelligent avec complétion automatique, un système de gestion de projet basé sur Gradle, ainsi qu’un émulateur Android permettant de simuler différents appareils et configurations. Android Studio propose également des outils de débogage avancés, d’analyse des performances et de gestion des ressources.
+\textbf{Source :} \textit{https://developer.android.com/studio}
+\subsubsection{Android Software Development Kit (SDK)}
+Le SDK est un ensemble d’outils que met à disposition Google afin de nous
+permettre de développer des applications pour Android. Il est
+disponible pour Windows, MacOs X et linux et inclut des outils
+ainsi qu’un émulateur Android pour exécuter des applications 
+\subsubsection{Git}
+Git est un logiciel de gestion de versions décentralisé. C'est
+un logiciel Très puissant et récent, il a été créé par Linus Torvalds,
+qui est entre autres l’homme à l’origine de Linux. Il se distingue par
+sa rapidité et sa gestion des branches qui permettent de développer
+en parallèle de nouvelles fonctionnalités.
+Dans le cadre d'un développement logiciel, Git fonctionne de la
+même façon. En effet, il intègre la notion de Snapshot
+Un Snapshot ou Commit représente l'état au complet d'un projet à un instant t. Au cours du
+déroulement normal d'un projet, les fichiers sont, bien sûr, amenés à être modifiés, ajoutés ou
+supprimés, le projet a donc une vie. Les snapshot permettent donc de figer l'état d'un dossier
+à un moment précis dans le temps afin de pouvoir effectuer différentes opérations dessus. En
+effet on pourrait vouloir comparer les fichiers à deux moments différents dans le temps, ou
+bien même vouloir revenir en arrière. C'est à cela que servent les commits 
+
+
+\subsubsection{Flutter:}
+
+Flutter est un kit de développement logiciel (SDK) open-source créé par Google, conçu pour le développement d’applications multiplateformes. Il permet de créer des interfaces utilisateur natives pour Android, iOS, Web et Desktop à partir d’un seul code source.
+
+Flutter repose sur le langage de programmation Dart et utilise un moteur de rendu graphique performant pour afficher les interfaces. Il propose un système de widgets riche et personnalisable, permettant de concevoir des interfaces modernes et réactives. De plus, Flutter facilite le développement rapide grâce au mécanisme de \textit{Hot Reload}, permettant de visualiser instantanément les modifications du code.
+
+\textbf{Source :} \textit{https://flutter.dev}
+
+\subsubsection{Firebase}
+
+Firebase est une plateforme de développement d’applications proposée par Google, offrant un ensemble de services backend prêts à l’emploi. Elle permet de simplifier le développement en fournissant des fonctionnalités telles que l’authentification des utilisateurs, les bases de données en temps réel, le stockage de fichiers, ainsi que des outils d’analyse et de surveillance.
+
+Firebase inclut notamment Cloud Firestore, une base de données NoSQL flexible et scalable, ainsi que Firebase Authentication pour la gestion sécurisée des utilisateurs. Elle permet également une synchronisation des données en temps réel entre les clients et le serveur.
+
+\textbf{Source :} \textit{https://firebase.google.com}
+
+\subsubsection{Figma}
+
+Figma est un outil de conception d’interfaces utilisateur basé sur le cloud, permettant la création de maquettes graphiques et de prototypes interactifs. Il offre un environnement collaboratif où plusieurs utilisateurs peuvent travailler simultanément sur un même projet.
+
+Figma permet de concevoir des interfaces modernes, de créer des composants réutilisables et de tester des prototypes interactifs. Il facilite également la communication entre les designers et les développeurs grâce à des fonctionnalités de partage et d’export des designs.
+
+\textbf{Source :} \textit{https://www.figma.com}
+
+\subsubsection{Cloudinary}
+
+Cloudinary est une plateforme de gestion des médias basée sur le cloud, permettant de stocker, gérer, optimiser et distribuer des fichiers multimédias tels que des images et des vidéos.
+
+Elle propose des fonctionnalités avancées telles que la transformation dynamique des images, la compression automatique, l’optimisation des performances ainsi que la distribution via des réseaux de diffusion de contenu (CDN). Cloudinary facilite ainsi l’intégration et la gestion des ressources multimédias dans les applications web et mobiles.
+
+\textbf{Source :} \textit{https://cloudinary.com}
+
+
+
+\section{Interfaces de l'application}
+Cette interface représente l’écran d’authentification de l’application, qui apparaît directement après le \textit{splash screen}. Elle permet à l’utilisateur de se connecter en saisissant son adresse e-mail et son mot de passe. L’interface a été conçue de manière simple et intuitive afin de faciliter un accès rapide aux fonctionnalités principales. Elle propose également des options supplémentaires telles que la mémorisation des informations de connexion, la récupération du mot de passe en cas d’oubli, ainsi que la possibilité de créer un nouveau compte. Par ailleurs, un accès en mode visiteur est offert, permettant aux utilisateurs de consulter certaines fonctionnalités sans authentification. Le design adopte une palette de couleurs cohérente avec l’identité visuelle de l’application, mettant en avant une expérience utilisateur fluide et ergonomique.
+(capture de login screen )
+
+
+
+
+Après avoir sélectionné l’option d’inscription, l’utilisateur est redirigé vers l’interface de création de compte. Cet écran permet à l’utilisateur de saisir les informations nécessaires à son inscription, notamment le nom complet, l’adresse e-mail, le mot de passe et sa confirmation, ainsi que le numéro de téléphone. Il inclut également un champ permettant de sélectionner le type d’utilisateur (rôle), ce qui est essentiel pour la gestion des permissions au sein de l’application. Une case à cocher est prévue pour accepter les conditions d’utilisation et la politique de confidentialité avant de finaliser l’inscription. L’interface est conçue de manière claire et structurée afin de guider l’utilisateur tout au long du processus d’enregistrement, tout en assurant la validité des informations saisies.(ca)
+
+\subsection{Structure du projet}
+
+Le projet est organisé en plusieurs parties principales :
+\begin{itemize}
+    \item \textbf{models} : contient les classes représentant les données (User, Post, Document) ;
+    \item \textbf{services} : contient les fonctions d’accès à Firebase ;
+    \item \textbf{screens} : contient les interfaces utilisateur ;
+\end{itemize}
+
+\subsection{Implémentation de l’authentification}
+
+L’authentification des utilisateurs a été implémentée à l’aide de Firebase Authentication. Lors de l’inscription, un email de vérification est envoyé automatiquement à l’utilisateur.
+
+L’accès aux fonctionnalités principales de l’application est bloqué tant que l’email n’est pas validé, ce qui permet d’assurer la sécurité du système.
+
+\textbf{[Insérer ici capture écran login/register]}
+
+\subsection{Gestion des données}
+
+Les données sont stockées dans Cloud Firestore sous forme de collections. Chaque opération est réalisée via des services spécifiques permettant d’interagir avec la base de données.
+
+Par exemple :
+\begin{itemize}
+    \item ajout d’une publication ;
+    \item affichage des documents ;
+    \item suppression d’un élément ;
+\end{itemize}
+
+\textbf{[Insérer ici diagramme de séquence réel]}
+
+\subsection{Interface utilisateur}
+
+L’interface utilisateur a été développée avec Flutter en utilisant des widgets modernes permettant une navigation fluide entre les différentes pages de l’application.
+
+\textbf{[Insérer ici captures écran Home, Documents, Calculator]}
+
+\subsection{Défis rencontrés}
+
+Durant le développement, plusieurs difficultés ont été rencontrées :
+
+\begin{itemize}
+    \item gestion de l’authentification Firebase ;
+    \item synchronisation des données en temps réel ;
+    \item organisation du code en plusieurs modules ;
+\end{itemize}
+
+Ces problèmes ont été résolus grâce à l’utilisation de la documentation officielle et à des tests progressifs.
+
+\section{Résultats obtenus}
+
+L’application développée permet de :
+\begin{itemize}
+    \item créer et gérer des comptes utilisateurs ;
+    \item consulter les publications ;
+    \item accéder aux documents académiques ;
+    \item utiliser un calculateur de moyenne ;
+\end{itemize}
+
+Les résultats obtenus sont satisfaisants et répondent aux besoins définis.
+
+\section{Conclusion}
+
+Dans ce chapitre, nous avons présenté la réalisation pratique de l’application en détaillant les différentes étapes de développement ainsi que les solutions techniques mises en place.
+
+Le chapitre suivant sera consacré à la conclusion générale et aux perspectives d’amélioration du projet.
+
+\end{document}
